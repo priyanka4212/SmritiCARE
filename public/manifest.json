@@ -1,0 +1,16 @@
+{
+  "name": "SmritiCare NER — Memory Care",
+  "short_name": "SmritiCare",
+  "description": "100% Offline AI Cognitive Gaming, Reminiscence Therapy & Dementia Memory Assistance Platform",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f6f0",
+  "theme_color": "#1b4965",
+  "icons": [
+    {
+      "src": "images/bihu-tezpur.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

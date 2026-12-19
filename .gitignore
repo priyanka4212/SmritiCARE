@@ -1,0 +1,33 @@
+# Offline Whisper Model Binaries & Assets (External Google Drive Download)
+Whisper Model/
+[Ww]hisper [Mm]odel/
+
+# SQLite Database & Runtime Logs
+*.db
+*.db-journal
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Temporary audio files
+*.wav
+*.mp3
+*.webm
+*.ogg
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vector Store (Runtime database)
+memory_db/

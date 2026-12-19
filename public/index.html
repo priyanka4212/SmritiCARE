@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SmritiCare NER | AI Cognitive Gaming & Dementia Memory Assistance (SIH26003)</title>
+  <meta name="description" content="AI-Based Cognitive Gaming, Reminiscence Therapy, and Memory Assistance Platform for Elderly Dementia Patients in North Eastern Region. Works 100% Offline with Edge AI.">
+  
+  <meta name="theme-color" content="#1b4965">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- CSS Stylesheet (100% offline local fonts & styling) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Application Header & Accessibility Controls -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-logo-icon" aria-hidden="true">🌿</div>
+      <div class="brand-titles">
+        <h1 id="appBrandTitle" data-i18n="brand_title">SmritiCare NER • Memory Care</h1>
+        <span id="appBrandSubtitle" class="subtitle" data-i18n="brand_subtitle">AI Cognitive Gaming & Dementia Memory Assistance • SIH26003 (MedTech)</span>
+      </div>
+    </div>
+
+    <!-- Mode Selector & Controls -->
+    <div class="header-controls">
+      <!-- Role Switcher -->
+      <div class="role-switch-container" role="tablist" aria-label="Role Switcher">
+        <button id="roleElderlyBtn" class="role-btn active" role="tab" aria-selected="true" data-i18n="role_elderly">
+          🧓 Elderly Care Mode
+        </button>
+        <button id="roleCaregiverBtn" class="role-btn" role="tab" aria-selected="false" data-i18n="role_caregiver">
+          🩺 Caregiver Dashboard
+        </button>
+      </div>
+
+      <!-- Quick Language Toggle (Assamese <-> English) -->
+      <button id="quickLangToggleBtn" class="quick-lang-btn" title="Toggle Language (English / Assamese)" aria-label="Toggle Language between English and Assamese">
+        <span class="lang-pill" id="pillAssamese">অসমীয়া</span>
+        <span class="lang-swap-icon">⇄</span>
+        <span class="lang-pill active" id="pillEnglish">English</span>
+      </button>
+
+      <!-- Language Selector -->
+      <select id="languageSelector" class="lang-select" aria-label="Select Regional Language">
+        <option value="English" selected>English</option>
+        <option value="Assamese">অসমীয়া (Assamese)</option>
+        <option value="Bodo">बड़ो (Bodo)</option>
+        <option value="Bengali">বাংলা (Bengali)</option>
+        <option value="Hindi">हिन्दी (Hindi)</option>
+      </select>
+
+      <!-- Accessibility Buttons -->
+      <button id="contrastToggleBtn" class="util-btn" title="High Contrast Mode" aria-label="Toggle High Contrast Mode" data-i18n="contrast_btn">
+        👁️ High Contrast
+      </button>
+      <button id="fontScaleBtn" class="util-btn" title="Large Text" aria-label="Toggle Large Text" data-i18n="font_btn">
+        🔤 Large Text
+      </button>
+
+      <!-- Offline / Online Status Badge -->
+      <div id="networkStatusBadge" class="network-badge" title="Click to toggle offline mode simulation" role="button" tabindex="0">
+        <span id="networkDot" class="network-dot"></span>
+        <span id="networkText" data-i18n="network_status">🟢 Edge AI Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+
+    <!-- ==============================================================
+         VIEW 1: ELDERLY DEMENTIA PATIENT INTERFACE (Simple, High-Contrast)
+         ============================================================== -->
+    <section id="elderlyView" aria-label="Elderly Patient Interface">
+      
+      <!-- Welcome Banner with Voice Greeting -->
+      <div class="elderly-welcome-banner">
+        <div class="elderly-greeting">
+          <h2 id="elderlyGreetingH2" data-i18n="greeting_h2">Good Morning, Aita Pronita!</h2>
+          <p id="elderlyGreetingP" data-i18n="greeting_p">May your day be calm, peaceful, and joyful.</p>
+        </div>
+        <button id="voiceGreetBtn" class="voice-greet-btn" aria-label="Hear Voice Greeting" data-i18n="voice_greet_btn">
+          🔊 Listen Greeting
+        </button>
+      </div>
+
+      <!-- 4 Primary Big-Touch Navigation Cards -->
+      <nav class="elderly-nav-grid" role="tablist">
+        <button class="nav-card-btn active" data-tab="games" role="tab" aria-selected="true">
+          <span class="nav-card-icon">🧩</span>
+          <span class="nav-card-title" data-i18n="nav_games_title">Cognitive Games</span>
+          <span class="nav-card-sub" data-i18n="nav_games_sub">MMSE Calibrated Play</span>
+        </button>
+
+        <button class="nav-card-btn" data-tab="reminiscence" role="tab" aria-selected="false">
+          <span class="nav-card-icon">🏮</span>
+          <span class="nav-card-title" data-i18n="nav_reminiscence_title">Memory Lane</span>
+          <span class="nav-card-sub" data-i18n="nav_reminiscence_sub">Reminiscence & Sathi</span>
+        </button>
+
+        <button class="nav-card-btn" data-tab="routine" role="tab" aria-selected="false">
+          <span class="nav-card-icon">💊</span>
+          <span class="nav-card-title" data-i18n="nav_routine_title">Daily Routine</span>
+          <span class="nav-card-sub" data-i18n="nav_routine_sub">Meds & Daily Care</span>
+        </button>
+
+        <button class="nav-card-btn" data-tab="sanctuary" role="tab" aria-selected="false">
+          <span class="nav-card-icon">🌸</span>
+          <span class="nav-card-title" data-i18n="nav_sanctuary_title">Calming Sanctuary</span>
+          <span class="nav-card-sub" data-i18n="nav_sanctuary_sub">Sundowning Relief</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: COGNITIVE GAMES SUITE -->
+      <div id="tab-games" class="tab-content-pane active">
+        <div class="section-header-box">
+          <h3 data-i18n="games_header_title">Mindful Cognitive Games (MMSE Calibrated)</h3>
+          <span style="color: var(--text-muted); font-size: 15px;" data-i18n="games_header_sub">Adaptively calibrated for focus, recall & motor agility</span>
+        </div>
+
+        <!-- 4 AI-Personalized & Reminiscence Game Selectors (SIH26003) -->
+        <div class="games-selection-row games-selection-grid-4">
+          <div class="game-picker-card active" data-game="family_memory">
+            <div class="game-picker-header">
+              <div class="game-picker-icon">👨‍👩‍👧</div>
+              <div>
+                <h4 data-i18n="game_family_title">Family Memory (পৰিয়ালৰ স্মৃতি)</h4>
+                <div style="font-size: 13px; color: var(--text-muted);" data-i18n="game_family_sub">Face & Name Recall</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="game_family_desc">AI generates personalized questions from your real family & loved ones.</p>
+            <span class="game-badge">AI RAG • Orientation</span>
+          </div>
+
+          <div class="game-picker-card" data-game="reminiscence_story">
+            <div class="game-picker-header">
+              <div class="game-picker-icon">📖</div>
+              <div>
+                <h4 data-i18n="game_story_title">Reminiscence Story (স্মৃতি সাধু)</h4>
+                <div style="font-size: 13px; color: var(--text-muted);" data-i18n="game_story_sub">Life Narrative Recall</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="game_story_desc">AI starts a treasured story from your life; tap to complete the memory.</p>
+            <span class="game-badge">Episodic • Language</span>
+          </div>
+
+          <div class="game-picker-card" data-game="memory_sequence">
+            <div class="game-picker-header">
+              <div class="game-picker-icon">⏳</div>
+              <div>
+                <h4 data-i18n="game_sequence_title">Memory Sequence (ক্ৰম অনুসৰণ)</h4>
+                <div style="font-size: 13px; color: var(--text-muted);" data-i18n="game_sequence_sub">Working Memory Order</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="game_sequence_desc">Observe your daily routine or Bihu prep, then reconstruct in order.</p>
+            <span class="game-badge">Working Memory • Executive</span>
+          </div>
+
+          <div class="game-picker-card" data-game="ne_culture">
+            <div class="game-picker-header">
+              <div class="game-picker-icon">🦏</div>
+              <div>
+                <h4 data-i18n="game_culture_title">Northeast Heritage (উত্তৰ-পূব ঐতিহ্য)</h4>
+                <div style="font-size: 13px; color: var(--text-muted);" data-i18n="game_culture_sub">Cultural Grounding</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="game_culture_desc">Bihu instruments, Majuli masks, and traditional Assamese foods.</p>
+            <span class="game-badge">Cultural Therapy • NER</span>
+          </div>
+
+          <div class="game-picker-card" data-game="daily_life">
+            <div class="game-picker-header">
+              <div class="game-picker-icon">🌤️</div>
+              <div>
+                <h4 data-i18n="game_daily_title">My Day — Living Quiz (আজিৰ দিন)</h4>
+                <div style="font-size: 13px; color: var(--text-muted);" data-i18n="game_daily_sub">Auto-Updates Daily</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary);" data-i18n="game_daily_desc">Fresh questions from TODAY's medicines, routine, people &amp; memories — updates with your life.</p>
+            <span class="game-badge" style="background: rgba(82,183,136,0.18); color: var(--tea-green);">AI Live • Daily Routine</span>
+          </div>
+        </div>
+
+        <!-- Active Game Arena -->
+        <div class="game-arena">
+          <div class="game-arena-toolbar">
+            <div class="game-stat-pills-row">
+              <div id="gameScoreDisplay" class="game-stat-pill">Score: 0</div>
+              <div id="gameRoundPill" class="game-stat-pill" style="background: rgba(27,73,101,0.1); color: var(--brahmaputra-teal);">Round: 1</div>
+            </div>
+            <div class="difficulty-indicator">
+              <span data-i18n="level_label">Adaptive Difficulty Level:</span>
+              <span class="diff-dot active"></span>
+              <span class="diff-dot"></span>
+              <span class="diff-dot"></span>
+            </div>
+          </div>
+
+          <!-- Dynamic AI Game Arena View -->
+          <div id="aiGameArenaView" class="ai-game-arena-view">
+            <!-- Daily-life context chip (only for the My Day quiz) -->
+            <div id="dailyContextChip" class="daily-context-chip" style="display: none;">
+              <span id="dailyContextText">📅 Today's living quiz</span>
+            </div>
+            <!-- Dynamically populated by CognitiveGames.renderGameRound() -->
+            <div id="aiGameLoading" class="ai-game-loading" style="display: none;">
+              <span class="loading-spinner">🌸</span>
+              <span id="aiGameLoadingText">Sathi is preparing your personalized memory challenge...</span>
+            </div>
+
+            <!-- Standard Multiple Choice Container (Family Memory, Reminiscence, NE Culture) -->
+            <div id="aiQuizContainer" class="ai-quiz-container">
+              <div class="ai-question-card">
+                <div class="ai-question-header">
+                  <span id="aiGameAvatar" class="ai-game-avatar">👩‍🎓</span>
+                  <div class="ai-question-headings">
+                    <h3 id="aiQuestionText" class="ai-question-text">Loading question...</h3>
+                    <div id="aiQuestionTextAs" class="ai-question-text-as">অপেক্ষা কৰক...</div>
+                  </div>
+                  <button id="aiGameSpeakBtn" class="ai-game-speak-btn" title="Listen to question">🔊</button>
+                </div>
+                <div id="aiGameClueBox" class="ai-game-clue-box">
+                  <span class="clue-icon">💡</span>
+                  <span id="aiGameClueText" class="clue-text">Gentle clue will appear here</span>
+                </div>
+              </div>
+
+              <!-- Options Grid -->
+              <div id="aiGameOptionsGrid" class="ai-game-options-grid">
+                <!-- Option buttons populated by JS -->
+              </div>
+            </div>
+
+            <!-- Sequence Reordering Container (Memory Sequence Game) -->
+            <div id="aiSequenceContainer" class="ai-sequence-container" style="display: none;">
+              <div class="sequence-instruction-card">
+                <h3 id="aiSeqTitle" class="ai-seq-title">Morning Routine Sequence</h3>
+                <div id="aiSeqInstruction" class="ai-seq-instruction">Observe the sequence carefully. When it hides, tap in order!</div>
+                <div id="seqTimerBar" class="seq-timer-bar">
+                  <div id="seqTimerProgress" class="seq-timer-progress"></div>
+                </div>
+              </div>
+              <div id="seqPreviewArea" class="seq-cards-row">
+                <!-- Preview cards shown initially -->
+              </div>
+              <div id="seqPlayerArea" class="seq-player-area" style="display: none;">
+                <div class="seq-slots-label">Tap cards below in order (১, ২, ৩):</div>
+                <div id="seqDropSlots" class="seq-drop-slots"></div>
+                <div id="seqTapPool" class="seq-cards-row seq-tap-pool"></div>
+              </div>
+            </div>
+
+            <!-- Next Round / Feedback Bar -->
+            <div id="aiGameFeedbackBar" class="ai-game-feedback-bar" style="display: none;">
+              <span id="aiFeedbackIcon" class="feedback-icon">🎉</span>
+              <span id="aiFeedbackMsg" class="feedback-msg">Splendid!</span>
+              <button id="aiNextRoundBtn" class="ai-next-btn">Next Memory ➤</button>
+            </div>
+          </div>
+
+          <!-- Encouragement Bar (Dementia Guardrail) -->
+          <div class="game-encouragement-bar">
+            <div id="gameEncouragement" class="encouragement-text" data-i18n="game_encouragement">
+              Take your time and enjoy each pleasant moment
+            </div>
+            <div style="font-size: 13px; color: var(--text-muted);" data-i18n="zero_stress_tag">
+              🛡️ Zero Stress / Positive Feedback Only
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVING COMPANION & PHOTO FLASHCARDS -->
+      <div id="tab-reminiscence" class="tab-content-pane">
+
+        <!-- Reminiscence Sub-Navigation Bar -->
+        <div class="reminiscence-mode-bar">
+          <button id="reminiscenceChatTab" class="reminiscence-subtab active" type="button">
+            🌸 Smriti Sathi Companion
+          </button>
+          <button id="reminiscencePhotoTab" class="reminiscence-subtab" type="button">
+            📸 Family Photo Flashcards
+          </button>
+        </div>
+
+        <!-- VIEW A: Smriti Sathi Companion Universe -->
+        <div id="companionUniverseView" class="companion-universe">
+
+          <!-- LEFT: Companion Orb + Feed -->
+          <div class="companion-main-col">
+
+            <!-- Companion Orb Header -->
+            <div class="companion-orb-header">
+              <div class="companion-orb-wrap">
+                <div class="companion-orb" id="companionOrb">
+                  <div class="orb-ring orb-ring-1"></div>
+                  <div class="orb-ring orb-ring-2"></div>
+                  <div class="orb-core">🌸</div>
+                </div>
+              </div>
+              <div class="companion-orb-info">
+                <div class="companion-name" data-i18n="companion_title">Smriti Sathi</div>
+                <div class="companion-status-line" id="companionStatusLine">
+                  <span class="status-dot status-online"></span>
+                  <span id="companionStatusText">Ready to listen...</span>
+                </div>
+                <div class="companion-memory-count" id="companionMemoryCount">Remembers 0 things about you</div>
+              </div>
+              <!-- Header actions -->
+              <div class="companion-header-actions">
+                <button class="new-topic-btn" id="newTopicBtn" title="Sathi will start a fresh conversation from your daily life" data-i18n="new_topic_btn">
+                  💡 New Topic
+                </button>
+                <button class="save-memory-btn" id="saveConvoMemoriesBtn" title="Save this conversation and remember new people/memories">
+                  💾 Save Memory
+                </button>
+                <button class="memory-panel-toggle" id="memoryPanelToggle" title="What Smriti Sathi Remembers">
+                  🧠 Memory
+                </button>
+              </div>
+            </div>
+
+            <!-- Live daily context strip (auto-updates with today's routine) -->
+            <div class="companion-context-strip" id="companionContextStrip">
+              <span class="context-item" id="ctxDateItem">📅 Loading…</span>
+              <span class="context-item" id="ctxMedsItem">💊 Checking medicines…</span>
+              <span class="context-item" id="ctxEngineItem">🧠 Local Smriti Brain</span>
+            </div>
+
+            <!-- Conversation Feed -->
+            <div id="companionChatMessages" class="companion-feed">
+              <div class="feed-date-divider">Today</div>
+              <div class="companion-bubble sathi-bubble" id="initialCompanionGreeting">
+                <div class="bubble-avatar">🌸</div>
+                <div class="bubble-body">
+                  <div class="bubble-text">Namaskar Aita! It is so good to sit with you today. Shall we have a warm cup of tea together, or is there something on your mind?</div>
+                  <div class="bubble-footer">
+                    <span class="bubble-time">Just now</span>
+                    <button class="bubble-speak-btn" onclick="SpeechEngine.speak('Namaskar Aita! It is so good to sit with you today. Shall we have a warm cup of tea together, or is there something on your mind?')">🔊</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Topic Chips: tap-to-ask suggestions from live daily life -->
+            <div class="topic-chips-row" id="topicChipsRow">
+              <!-- Populated by JS from /api/companion/topics -->
+            </div>
+
+            <!-- Input Bar -->
+            <div class="companion-input-bar">
+              <button id="companionMicBtn" class="companion-mic-btn" title="Speak to Sathi" aria-label="Microphone">
+                <span class="mic-icon">🎙️</span>
+                <span class="mic-pulse"></span>
+              </button>
+              <input type="text" id="companionTextInput" class="companion-text-field"
+                placeholder="Tell Smriti Sathi something..." aria-label="Message"
+                data-i18n="companion_input_ph">
+              <button id="companionSendBtn" class="companion-send-btn" data-i18n="companion_send_btn">
+                Send ➤
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT: Memory Sidebar (collapsible) -->
+          <div class="companion-memory-sidebar" id="companionMemorySidebar">
+            <div class="sidebar-header">
+              <span>🧠 What Smriti Sathi Remembers</span>
+              <button class="sidebar-close-btn" id="sidebarCloseBtn">✕</button>
+            </div>
+
+            <!-- Quick Add Memory / Person Direct Form -->
+            <div class="sidebar-quick-add-box">
+              <div class="quick-add-toggle-row" id="quickAddToggleBtn">
+                <span class="quick-add-label">➕ Add Person / Memory</span>
+                <span class="quick-add-expand-icon" id="quickAddExpandIcon">+</span>
+              </div>
+              <form id="quickAddFactForm" class="quick-add-form" style="display: none;">
+                <select id="quickFactCategory" class="quick-add-select">
+                  <option value="social">🤝 Friend / Social</option>
+                  <option value="family">👨‍👩‍👧 Family Member</option>
+                  <option value="preference">☕ Like / Habit</option>
+                  <option value="health">💊 Health / Doctor</option>
+                  <option value="location">📍 Place / Hometown</option>
+                </select>
+                <input type="text" id="quickFactKey" class="quick-add-input" placeholder="Name or topic (e.g. Raj)" required>
+                <input type="text" id="quickFactValue" class="quick-add-input" placeholder="Details (e.g. New friend who visited)" required>
+                <button type="submit" class="quick-add-submit-btn">💾 Save to Sathi's Memory</button>
+              </form>
+            </div>
+
+            <div class="memory-view-tabs">
+              <button type="button" id="viewCategoryBtn" class="memory-view-tab active">📂 Categories</button>
+              <button type="button" id="viewTimelineBtn" class="memory-view-tab">⏳ Timeline (Date & Time)</button>
+            </div>
+
+            <div id="patientFactsPanel" class="facts-panel">
+              <div class="facts-empty">Start talking — Sathi will learn about you automatically.</div>
+            </div>
+            <div class="sidebar-section-title">📖 Memory Vault</div>
+            <div id="memoriesListContainer" class="sidebar-memories-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- VIEW B: Interactive 3D Family Photo Flashcards -->
+        <div id="photoFlashcardView" class="photo-flashcard-universe" style="display: none;">
+          <div class="section-header-box">
+            <h3>📸 Family Photo Flashcard Vault (স্মৃতি ফটো প্ৰদৰ্শন)</h3>
+            <span style="color: var(--text-muted); font-size: 15px;">Tap cards to flip, reveal cherished memories, and hear comforting voice stories.</span>
+          </div>
+
+          <!-- Active Flashcard Arena -->
+          <div class="flashcard-display-arena">
+            <!-- 3D Flip Card Container -->
+            <div id="activeFlashcardCard" class="flashcard-3d-card" tabindex="0" role="button" aria-label="Tap to flip photo card">
+              
+              <!-- Front of Card: Photo & Quick Badge -->
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-img-wrapper">
+                  <img id="cardFrontImg" src="" alt="Family Photo Memory" class="flashcard-img">
+                  <div class="flashcard-badge-overlay">
+                    <span id="cardBadgeTitle" class="badge-title">Granddaughter</span>
+                    <span id="cardBadgeLocation" class="badge-loc">Guwahati</span>
+                  </div>
+                  <div class="flashcard-flip-prompt">
+                    <span>🔄 Tap Card to Flip &amp; Read Story</span>
+                  </div>
+                </div>
+                <div class="flashcard-front-caption">
+                  <h4 id="cardFrontName">Ananya Baruah</h4>
+                  <p id="cardFrontEra">Autumn 2018 • Cotton College, Guwahati</p>
+                </div>
+              </div>
+
+              <!-- Back of Card: Detailed Memory & Audio Story -->
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-back-content">
+                  <div class="back-header">
+                    <span class="back-avatar-icon">🌸</span>
+                    <div>
+                      <h4 id="cardBackTitle">Ananya's Graduation Day</h4>
+                      <span id="cardBackMeta" class="back-meta-tag">Relation: Granddaughter</span>
+                    </div>
+                  </div>
+                  
+                  <div class="back-story-box">
+                    <p id="cardBackStoryText">Story details loading...</p>
+                  </div>
+
+                  <div class="back-actions-row">
+                    <button id="cardSpeakStoryBtn" class="flashcard-speak-btn" type="button">
+                      🔊 Listen to Voice Story
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Large Elder-Accessible Controls -->
+            <div class="flashcard-controls-bar">
+              <button id="cardPrevBtn" class="fc-ctrl-btn" type="button">
+                ⏮️ Previous Photo
+              </button>
+              <button id="cardFlipBtn" class="fc-ctrl-btn fc-ctrl-primary" type="button">
+                🎴 Flip Card
+              </button>
+              <button id="cardAudioBtn" class="fc-ctrl-btn fc-ctrl-audio" type="button">
+                🔊 Listen Story
+              </button>
+              <button id="cardNextBtn" class="fc-ctrl-btn" type="button">
+                ⏭️ Next Photo
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Flashcards Thumbnail Selection Strip -->
+          <div class="flashcard-strip-container">
+            <h4 class="strip-title">All Family Photo Memories (<span id="photoCardCount">0</span>)</h4>
+            <div id="photoFlashcardsGrid" class="photo-cards-strip-grid">
+              <!-- Dynamically populated photo thumbnails -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 3: DAILY ROUTINE & MEDICATION -->
+      <div id="tab-routine" class="tab-content-pane">
+        <div class="section-header-box">
+          <h3 data-i18n="routine_header_title">Daily Routine & Medication Schedule</h3>
+          <span style="color: var(--text-muted); font-size: 15px;" data-i18n="routine_header_sub">Clear, voice-assisted reminders to eliminate caregiver burden</span>
+        </div>
+
+        <div id="remindersGrid" class="reminders-grid">
+          <!-- Dynamically populated from API/DB -->
+        </div>
+      </div>
+
+      <!-- TAB 4: CALMING SENSORY SANCTUARY -->
+      <div id="tab-sanctuary" class="tab-content-pane">
+        <div class="sanctuary-arena">
+          <div class="sanctuary-header">
+            <h3 data-i18n="sanctuary_header_title">Calming Sensory Sanctuary</h3>
+            <p data-i18n="sanctuary_header_sub">Soothing soundscapes and guided breathing to alleviate sundowning anxiety and restlessness.</p>
+          </div>
+
+          <!-- Guided Breathing Circle -->
+          <div class="breathing-circle-wrap">
+            <div class="breathing-circle"></div>
+            <div class="breathing-label" id="breathingLabel" data-i18n="breathe_in">Breathe in gently...</div>
+          </div>
+
+          <!-- Synthesized Soundscapes (Zero external dependencies, 100% offline) -->
+          <div>
+            <h4 style="font-size: 18px; margin-bottom: 14px; color: #cbd5e1;" data-i18n="soundscape_select_title">Select Calming Soundscape:</h4>
+            <div class="soundscape-buttons-row">
+              <button id="soundRiverBtn" class="soundscape-btn" data-i18n="sound_river">
+                🌊 Brahmaputra River Gentle Flow
+              </button>
+              <button id="soundRainBtn" class="soundscape-btn" data-i18n="sound_rain">
+                🌧️ Cherrapunji Soft Rain
+              </button>
+              <button id="soundFluteBtn" class="soundscape-btn" data-i18n="sound_flute">
+                🎋 Assam Bamboo Flute Melody
+              </button>
+              <button id="soundStopBtn" class="soundscape-btn" style="background: rgba(200, 75, 49, 0.4); border-color: #ef4444;" data-i18n="sound_stop">
+                ⏹️ Pause Soundscape
+              </button>
+            </div>
+          </div>
+
+          <!-- Caregiver SOS Button -->
+          <div id="sosAlertBtn" class="sos-card-call" role="button" tabindex="0">
+            <span style="font-size: 26px;">🔔</span>
+            <div style="text-align: left;">
+              <strong style="font-size: 16px;" data-i18n="call_caregiver_title">Call Caregiver (Alert Ananya)</strong>
+              <div style="font-size: 13px; opacity: 0.9;" data-i18n="call_caregiver_sub">One-tap gentle caregiver assistance chime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==============================================================
+         VIEW 2: CAREGIVER & CLINICIAN DASHBOARD
+         ============================================================== -->
+    <section id="caregiverView" class="caregiver-dashboard-container" style="display: none;" aria-label="Caregiver and Doctor Dashboard">
+      
+      <!-- Patient Profile Banner -->
+      <div class="patient-header-banner">
+        <div class="patient-info-meta">
+          <div class="patient-avatar-circle">🧓</div>
+          <div class="patient-text-details">
+            <h3 id="caregiverPatientName">Pronita Baruah (Aita)</h3>
+            <p id="caregiverPatientMeta" style="color: var(--text-muted); font-size: 15px;">
+              74 Yrs • Tezpur / Guwahati • Caregiver: Ananya Baruah (+91 98640 12345)
+            </p>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="generateReportBtn" class="util-btn" style="background: var(--brahmaputra-teal); color: white; border: none;" data-i18n="caregiver_report_btn">
+            📋 Export Medical Report
+          </button>
+          <button id="forceSyncBtn" class="util-btn" data-i18n="caregiver_sync_btn">
+            ⚡ Force Delta Sync
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-Time Metrics Overview Cards -->
+      <div class="metrics-overview-grid">
+        <div class="metric-stat-card">
+          <span class="metric-stat-title">Estimated MMSE Score</span>
+          <div id="metricMmseVal" class="metric-stat-val">24.5/30</div>
+          <div class="metric-stat-sub" style="display:flex; align-items:center; gap:8px; justify-content:center;">
+            <span id="metricMmseDelta" class="mmse-delta-badge" style="display:none;">—</span>
+            <span id="metricMmseStatus">Mild Cognitive Impairment (Stable)</span>
+          </div>
+        </div>
+
+        <div class="metric-stat-card">
+          <span class="metric-stat-title">Medication Adherence</span>
+          <div id="metricAdhVal" class="metric-stat-val">85%</div>
+          <div class="metric-stat-sub" id="metricAdhSub">3 of 4 doses logged today</div>
+        </div>
+
+        <div class="metric-stat-card">
+          <span class="metric-stat-title">Mean Response Latency</span>
+          <div id="metricRtVal" class="metric-stat-val">1,680 ms</div>
+          <div class="metric-stat-sub">Consistent cognitive speed</div>
+        </div>
+
+        <div class="metric-stat-card">
+          <span class="metric-stat-title">Agitation & Mood State</span>
+          <div class="metric-stat-val" style="color: var(--tea-green); font-size: 26px;">Calm & Peaceful</div>
+          <div class="metric-stat-sub">No sundowning distress recorded</div>
+        </div>
+      </div>
+
+      <!-- Proactive Caregiver Alerts (computed live from patient data) -->
+      <div class="dashboard-card-box alerts-card" id="alertsCardBox">
+        <h4 class="dashboard-card-title">
+          <span>🔔 Care Alerts &amp; Proactive Insights</span>
+          <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;" id="alertsCountBadge">Checking…</span>
+        </h4>
+        <div id="alertsPanel" class="alerts-panel">
+          <div class="alert-loading">Analyzing today's care signals…</div>
+        </div>
+      </div>
+
+      <!-- Cognitive Trend Chart & Recent Sessions -->
+      <div class="clinical-sections-row">
+        <!-- 7-Day Trend Chart -->
+        <div class="dashboard-card-box">
+          <h4 class="dashboard-card-title">
+            <span>Cognitive Trajectory (7-Day MMSE Index)</span>
+            <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">Scale 0-30</span>
+          </h4>
+          <div id="cognitiveTrendChart" class="trend-chart-box">
+            <!-- Dynamically populated chart bars -->
+          </div>
+        </div>
+
+        <!-- Recent Gameplay Sessions -->
+        <div class="dashboard-card-box">
+          <h4 class="dashboard-card-title">Recent Cognitive Sessions</h4>
+          <div style="overflow-x: auto;">
+            <table class="report-table" style="font-size: 14px; margin: 0;">
+              <thead>
+                <tr>
+                  <th>Game Task</th>
+                  <th>Level</th>
+                  <th>Accuracy</th>
+                  <th>MMSE Index</th>
+                  <th>Reaction</th>
+                  <th>Clinical Note</th>
+                </tr>
+              </thead>
+              <tbody id="caregiverSessionsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain Breakdown & Lifestyle Wellness -->
+      <div class="clinical-sections-row">
+        <!-- Cognitive Domain Breakdown -->
+        <div class="dashboard-card-box">
+          <h4 class="dashboard-card-title">
+            <span>🧩 Cognitive Domain Breakdown</span>
+            <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">Accuracy by domain</span>
+          </h4>
+          <div id="domainBreakdownBox" class="domain-breakdown-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Lifestyle & Wellbeing Trends -->
+        <div class="dashboard-card-box">
+          <h4 class="dashboard-card-title">
+            <span>🌿 Lifestyle &amp; Wellbeing (7 Days)</span>
+            <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">From daily care logs</span>
+          </h4>
+          <div id="lifestyleTrendsBox" class="lifestyle-trends-box">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Add New Memory to Vault Form -->
+      <div class="dashboard-card-box">
+        <h4 class="dashboard-card-title">➕ Add Treasured Memory to Patient Vault (স্মৃতি সংযোগ)</h4>
+        <form id="addMemoryForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Title</label>
+            <input type="text" id="memFormTitle" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Wedding in Tezpur" required>
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Category</label>
+            <select id="memFormCategory" class="lang-select" style="width: 100%; border-radius: 8px;">
+              <option value="Family">Family</option>
+              <option value="Festival">Festival</option>
+              <option value="Tradition">Tradition</option>
+              <option value="Nature & Routine">Nature & Routine</option>
+              <option value="Spiritual">Spiritual</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Relative / Companion</label>
+            <input type="text" id="memFormRelative" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Granddaughter Ananya">
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Year / Era</label>
+            <input type="text" id="memFormYear" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Spring 1995">
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Story / Description (AI uses this for conversational comfort)</label>
+            <textarea id="memFormDesc" class="chat-text-input" style="width: 100%; border-radius: 8px; height: 70px; resize: vertical;" placeholder="Describe the heartwarming details, sights, and scents..." required></textarea>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button type="submit" class="util-btn" style="background: var(--tea-green); color: white; border: none; padding: 10px 24px;">
+              💾 Save to Memory Vault (Vectorized via BGE-M3)
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Add & Manage Family Photo Memories (Caregiver Vault Manager) -->
+      <div class="dashboard-card-box">
+        <h4 class="dashboard-card-title">📸 Add &amp; Manage Family Photo Memories (ফটো যোগ কৰক)</h4>
+        <form id="addPhotoForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Photo Title / Person Name</label>
+            <input type="text" id="photoFormTitle" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Granddaughter Ananya" required>
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Family Relation</label>
+            <input type="text" id="photoFormRelation" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Granddaughter / Sister" required>
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Year / Era</label>
+            <input type="text" id="photoFormEra" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Autumn 2018">
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Hometown / Location</label>
+            <input type="text" id="photoFormLoc" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Guwahati / Majuli">
+          </div>
+          <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div>
+              <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Upload Local Photo (Works 100% Offline)</label>
+              <input type="file" id="photoFormFile" accept="image/*" class="chat-text-input" style="width: 100%; border-radius: 8px; padding: 8px;">
+            </div>
+            <div>
+              <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Or Local Path / Image URL (Optional)</label>
+              <input type="text" id="photoFormImgUrl" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="images/ananya-graduation.svg or custom link">
+            </div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Memory Story &amp; Visual Details</label>
+            <textarea id="photoFormDesc" class="chat-text-input" style="width: 100%; border-radius: 8px; height: 70px; resize: vertical;" placeholder="Describe who is in the photo, what happened, and pleasant sights or scents..." required></textarea>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label style="font-size: 13px; font-weight: 700; color: var(--text-secondary);">Voice Story Prompt (Sathi speaks this aloud when patient views card)</label>
+            <input type="text" id="photoFormVoice" class="chat-text-input" style="width: 100%; border-radius: 8px;" placeholder="e.g. Here is your granddaughter Ananya on her graduation day in Guwahati!">
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end;">
+            <button type="submit" class="util-btn" style="background: var(--brahmaputra-teal); color: white; border: none; padding: 10px 24px;">
+              📸 Add Photo Card to Vault
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Photo Cards List in Dashboard -->
+        <h5 style="margin-top: 24px; margin-bottom: 12px; font-size: 15px; color: var(--text-secondary);">Current Family Photo Cards</h5>
+        <div id="caregiverPhotoList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px;">
+          <!-- Dynamically populated caregiver photo cards -->
+        </div>
+      </div>
+
+      <!-- Clinical Report Export Container -->
+      <div id="doctorReportPreview"></div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 10px;" class="btn-print-hide">
+        <button id="printReportBtn" class="util-btn" style="display: none; background: var(--brahmaputra-teal); color: white;">
+          🖨️ Print / Save as PDF for Doctor
+        </button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Application Logic -->
+  <script src="static-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

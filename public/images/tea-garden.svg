@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Monabarie Tea Garden Walk">
+  <defs>
+    <linearGradient id="mistSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#mistSky)"/>
+  <!-- Morning Sun -->
+  <circle cx="130" cy="95" r="44" fill="#fef08a" opacity="0.9"/>
+  <!-- Rolling Tea Garden Hills -->
+  <path d="M0 205 Q160 140 340 195 T600 175 L600 420 L0 420 Z" fill="#52b788"/>
+  <path d="M0 250 Q190 195 380 245 T600 225 L600 420 L0 420 Z" fill="#2d6a4f"/>
+  <path d="M0 305 Q200 270 420 305 T600 290 L600 420 L0 420 Z" fill="#1b4332"/>
+  <!-- Tea Cup of Lal Saah -->
+  <ellipse cx="435" cy="285" rx="64" ry="18" fill="#ffffff" stroke="#c99738" stroke-width="3"/>
+  <path d="M388 228 L482 228 Q476 282 435 282 Q394 282 388 228 Z" fill="#ffffff" stroke="#c99738" stroke-width="3"/>
+  <ellipse cx="435" cy="228" rx="46" ry="11" fill="#9a3412"/>
+  <path d="M482 240 Q508 242 504 260 Q498 272 476 268" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <!-- Steam -->
+  <path d="M418 205 Q410 185 422 170" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <path d="M448 202 Q458 182 444 166" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+  <text x="115" y="280" font-size="38">🌿</text>
+  <text x="215" y="265" font-size="34">🍃</text>
+  <rect x="120" y="346" width="360" height="44" rx="22" fill="#0f2c3d" opacity="0.9"/>
+  <text x="300" y="374" text-anchor="middle" fill="#fef08a" font-family="sans-serif" font-size="18" font-weight="700">Monabarie Tea Estate • 1985</text>
+</svg>
